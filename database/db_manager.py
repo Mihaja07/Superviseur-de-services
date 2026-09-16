@@ -3,7 +3,7 @@ import datetime
 import sqlite3
 import json
 
-MONITORING_INTERVAL = 8
+from monitoring.utils.service_utils import MONITORING_INTERVAL
 
 SERVICE_ID = 0
 SERVICE_NAME = 1
