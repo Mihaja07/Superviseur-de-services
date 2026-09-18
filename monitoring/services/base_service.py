@@ -1,5 +1,6 @@
 from database.db_manager import *
 from monitoring.utils.service_utils import *
+from monitoring.utils.alerting import alertUser
 from abc import ABC, abstractmethod
 from threading import Thread, Event
 import time
@@ -22,6 +23,7 @@ class BaseService(ABC):
         self.process = get_process_by_port(self.port)
         self.service_id = service_id
         self.thread = None
+        self.last_status = None
     
     def check(self):
         database = get_db_connection()
@@ -36,6 +38,12 @@ class BaseService(ABC):
             #Collecte et enregistrement des données
             data = self.protocol_check()
             database.add_history(self.service_id, data)
+
+            #Vérifie si il y a un changement de status
+            is_up = bool(data.get('up'))
+            if self.last_status is not None and is_up != self.last_status:
+                alertUser(is_up, self.name, self.host, self.port, self.protocol)
+            self.last_status = is_up
 
             end = time.perf_counter()
 
