@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Moniteur de services{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+
+<body>
+  <div class="shell">
+    <nav class="sidebar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span>Moniteur de services</span>
+      </div>
+      <ul class="nav-list">
+        <li>
+          <a href="{{ url_for('view.dashboard') }}" class="{{ 'active' if active_page == 'dashboard' else '' }}">
+            <img src="{{ url_for('static', filename='images/dashboard.png') }}" alt="" class="nav-icon">
+            <span class="nav-label">Tableau de bord</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('view.services_page') }}" class="{{ 'active' if active_page == 'services' else '' }}">
+            <img src="{{ url_for('static', filename='images/service.png') }}" alt="" class="nav-icon">
+            <span class="nav-label">Services</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('view.history_page') }}" class="{{ 'active' if active_page == 'history' else '' }}">
+            <img src="{{ url_for('static', filename='images/history.png') }}" alt="" class="nav-icon">
+            <span class="nav-label">Historique</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('view.settings_page') }}" class="{{ 'active' if active_page == 'settings' else '' }}">
+            <img src="{{ url_for('static', filename='images/setting.png') }}" alt="" class="nav-icon">
+            <span class="nav-label">Paramètres</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="content">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+
+</html>

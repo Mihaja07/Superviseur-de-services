@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Services · Service Monitor{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/services.css') }}">
+{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>Services</h1>
+</header>
+
+<form class="board" id="add-form">
+  <div class="row head svc-row">
+    <span></span>
+    <span>Nom</span>
+    <span>Protocole</span>
+    <span>Hôte</span>
+    <span>Port</span>
+    <span></span>
+  </div>
+  <div class="row svc-row add-row">
+    <span class="dot"></span>
+    <input type="text" name="name" placeholder="ex. Serveur API" maxlength="80" required>
+    <select name="protocol">
+      <option value="http">http</option>
+      <option value="tcp">tcp</option>
+    </select>
+    <input type="text" name="host" placeholder="127.0.0.1" maxlength="200" required>
+    <input type="number" name="port" placeholder="8080" min="1" max="65535" required>
+    <button type="submit" class="btn btn-primary">Ajouter le service</button>
+  </div>
+  <p class="form-error" id="add-error"></p>
+</form>
+
+<div class="board" id="services-board">
+  {% if services %}
+  {% for service in services %}
+  {% set id = service[0] %}
+  <div class="row svc-row" id="svc-row-{{ id }}" data-id="{{ id }}" data-protocol="{{ service[2] }}"
+    data-enabled="{{ 'true' if service[5] else 'false' }}">
+    <span class="dot {{ 'up' if service[5] else 'paused' }}"
+      title="{{ 'surveillance activée' if service[5] else 'surveillance en pause' }}"></span>
+    <span class="field" data-field="name">{{ service[1] }}</span>
+    <span class="field protocol" data-field="protocol">{{ service[2] }}</span>
+    <span class="field" data-field="host">{{ service[3] }}</span>
+    <span class="field" data-field="port">{{ service[4] }}</span>
+    <span class="actions">
+      <button type="button" class="btn btn-ghost btn-sm btn-toggle">{{ 'Pause' if service[5] else 'Reprendre'
+        }}</button>
+      <button type="button" class="btn btn-ghost btn-sm btn-edit">Modifier</button>
+      <button type="button" class="btn btn-ghost btn-sm btn-danger btn-delete">Supprimer</button>
+    </span>
+  </div>
+  {% endfor %}
+  {% else %}
+  <div class="empty" id="empty-state">Aucun service pour l'instant. Ajoutez-en un ci-dessus pour commencer.</div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/services.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord · Service Monitor{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>Tableau de bord</h1>
+  <div class="clock"><span class="pulse"></span><span id="last-refresh">—</span></div>
+</header>
+
+<div class="stats-row" id="summary-row"></div>
+
+<div class="board" id="board">
+  <div class="row head">
+    <span></span>
+    <span>Service</span>
+    <span>Adresse</span>
+    <span>Statut</span>
+    <span>CPU</span>
+    <span>Mém.</span>
+  </div>
+
+  {% if services %}
+  {% for service in services %}
+  {% set service_id = service[0] %}
+  <div class="row" id="row-{{ service_id }}" data-protocol="{{ service[2] }}">
+    <span class="dot" id="dot-{{ service_id }}"></span>
+    <div>
+      <div class="name">{{ service[1] }}</div>
+      <div class="protocol">{{ service[2] }}</div>
+    </div>
+    <div class="address">{{ service[3] }}:{{ service[4] }}</div>
+    <div class="status-text" id="status-{{ service_id }}">aucune donnée</div>
+    <div class="metric" id="cpu-{{ service_id }}">—</div>
+    <div class="metric" id="memory-{{ service_id }}">—</div>
+  </div>
+  {% endfor %}
+  {% else %}
+  <div class="empty">Aucun service n'est surveillé pour le moment.</div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
