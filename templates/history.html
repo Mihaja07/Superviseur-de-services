@@ -27,75 +27,81 @@
     {% endif %}
 </header>
 
-{% if not services %}
-<div class="empty">Aucun service pour lequel afficher l'historique. Ajoutez-en un depuis la page Services.</div>
-{% else %}
-<div class="service-info" id="service-info"></div>
+<div class="container">
+    {% if not services %}
+    <div class="empty">Aucun service pour lequel afficher l'historique. Ajoutez-en un depuis la page Services.</div>
+    {% else %}
 
-<div class="range-nav">
-    <button type="button" class="btn btn-ghost btn-sm" id="prev-btn" aria-label="Période précédente">&larr;
-        Précédent</button>
-    <span class="range-label">
-        <span class="live-dot" id="live-dot" title="Période historique"></span>
-        <span id="range-text">—</span>
-    </span>
-    <button type="button" class="btn btn-ghost btn-sm" id="next-btn" aria-label="Période suivante">Suivant
-        &rarr;</button>
-</div>
+    <p id="offline-message">Application hors ligne</p>
 
-<div class="stats-row" id="stats-row"></div>
+    <div class="service-info" id="service-info"></div>
 
-<div class="chart-panel">
-    <div class="chart-title">Disponibilité</div>
-    <div class="chart-canvas-wrap status-strip">
-        <canvas id="chart-status"></canvas>
+    <div class="range-nav">
+        <button type="button" class="btn btn-ghost btn-sm" id="prev-btn"
+            aria-label="Période précédente">Précédent</button>
+        <span class="range-label">
+            <span class="live-dot" id="live-dot" title="Période historique"></span>
+            <span id="range-text">—</span>
+        </span>
+        <button type="button" class="btn btn-ghost btn-sm" id="next-btn" aria-label="Période suivante">Suivant</button>
     </div>
-</div>
 
-<div class="chart-panel">
-    <div class="chart-title" id="latency-title">Temps de réponse</div>
-    <div class="chart-canvas-wrap">
-        <canvas id="chart-latency"></canvas>
-    </div>
-</div>
+    <div class="stats-row" id="stats-row"></div>
 
-<div class="chart-grid">
-    <div class="chart-panel">
-        <div class="chart-title">Utilisation CPU</div>
-        <div class="chart-canvas-wrap">
-            <canvas id="chart-cpu"></canvas>
+    <div class="status-chart-panel">
+        <div class="chart-title">Disponibilité</div>
+        <div class="chart-canvas-wrap status-strip">
+            <canvas id="chart-status"></canvas>
         </div>
     </div>
-    <div class="chart-panel">
-        <div class="chart-title">Utilisation mémoire</div>
-        <div class="chart-canvas-wrap">
-            <canvas id="chart-memory"></canvas>
+
+    <div class="graph">
+        <div class="chart-panel">
+            <div class="chart-title" id="latency-title">Temps de réponse</div>
+            <div class="chart-canvas-wrap">
+                <canvas id="chart-latency"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-panel">
+            <div class="chart-title">Utilisation CPU</div>
+            <div class="chart-canvas-wrap">
+                <canvas id="chart-cpu"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-panel">
+            <div class="chart-title">Utilisation mémoire</div>
+            <div class="chart-canvas-wrap">
+                <canvas id="chart-memory"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-panel">
+            <div class="chart-title">Entrées/sorties disque</div>
+            <div class="chart-legend">
+                <span><span class="swatch" style="background:#189873"></span>Lecture</span>
+                <span><span class="swatch" style="background:#5b9bd5"></span>Écriture</span>
+            </div>
+            <div class="chart-canvas-wrap">
+                <canvas id="chart-disk"></canvas>
+            </div>
+        </div>
+
+        <!-- HTTP services only: shown/hidden by history.js depending on the selected service's protocol -->
+        <div class="chart-panel" id="status-code-panel" style="display:none;">
+            <div class="chart-title">Codes de statut</div>
+            <div class="chart-legend" id="status-code-legend"></div>
+            <div class="chart-canvas-wrap">
+                <canvas id="chart-status-code"></canvas>
+            </div>
         </div>
     </div>
-</div>
 
-<div class="chart-panel">
-    <div class="chart-title">Entrées/sorties disque</div>
-    <div class="chart-legend">
-        <span><span class="swatch" style="background:#189873"></span>Lecture</span>
-        <span><span class="swatch" style="background:#5b9bd5"></span>Écriture</span>
-    </div>
-    <div class="chart-canvas-wrap">
-        <canvas id="chart-disk"></canvas>
-    </div>
+    <p class="empty" id="no-data-msg" style="display:none;">Aucune vérification enregistrée pour ce service sur la
+        période
+        sélectionnée.</p>
 </div>
-
-<!-- HTTP services only: shown/hidden by history.js depending on the selected service's protocol -->
-<div class="chart-panel" id="status-code-panel" style="display:none;">
-    <div class="chart-title">Codes de statut</div>
-    <div class="chart-legend" id="status-code-legend"></div>
-    <div class="chart-canvas-wrap">
-        <canvas id="chart-status-code"></canvas>
-    </div>
-</div>
-
-<p class="empty" id="no-data-msg" style="display:none;">Aucune vérification enregistrée pour ce service sur la période
-    sélectionnée.</p>
 
 <script type="application/json" id="initial-data">{{ initial_data | tojson }}</script>
 {% endif %}

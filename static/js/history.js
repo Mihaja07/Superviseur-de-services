@@ -1,5 +1,3 @@
-/* ---------- palette (kept in sync with style.css custom properties) ---------- */
-
 const COLORS = {
     up: '#189873',
     down: '#d64545',
@@ -14,9 +12,9 @@ const COLORS = {
 
 const LOCALE = 'fr-FR';
 
-// How often to poll for fresh data while viewing "live". Only the live view
-// polls - hour/day/week/month all stay static once loaded.
 const REFRESH_INTERVAL_MS = 8000;
+
+document.getElementById("offline-message").classList.add("hidden");   //Hide offline message
 
 Chart.defaults.font.family = getComputedStyle(document.documentElement).getPropertyValue('--sans') || 'system-ui';
 Chart.defaults.color = COLORS.muted;
@@ -36,7 +34,10 @@ function toLocalString(date) {
 }
 
 function localNowString() {
-    return toLocalString(new Date());
+    const date = new Date();
+    const p = n => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())} ` +
+        `${p(date.getHours())}:${p(date.getMinutes())}:${p(date.getSeconds())}`;
 }
 
 function isSameLocalDay(a, b) {
@@ -316,10 +317,10 @@ function upsertStatusCodeChart(canvasId, buckets) {
 function renderServiceInfo(service) {
     const el = document.getElementById('service-info');
     el.innerHTML = `
-    <span class="info-item"><span class="info-label">Nom</span><span class="info-value">${escapeHtml(service.name)}</span></span>
-    <span class="info-item"><span class="info-label">Protocole</span><span class="info-value protocol">${escapeHtml(service.protocol)}</span></span>
-    <span class="info-item"><span class="info-label">Hôte</span><span class="info-value">${escapeHtml(service.host)}</span></span>
-    <span class="info-item"><span class="info-label">Port</span><span class="info-value">${service.port}</span></span>
+    <span class="info-item"><span class="info-label">Nom:</span><span class="info-value">${escapeHtml(service.name)}</span></span>
+    <span class="info-item"><span class="info-label">Protocole:</span><span class="info-value">${escapeHtml(service.protocol.toUpperCase())}</span></span>
+    <span class="info-item"><span class="info-label">Hôte:</span><span class="info-value">${escapeHtml(service.host)}</span></span>
+    <span class="info-item"><span class="info-label">Port:</span><span class="info-value">${service.port}</span></span>
   `;
 }
 
@@ -489,8 +490,10 @@ async function loadHistory() {
         const payload = await res.json();
         state.anchor = payload.range.start; // normalize to the bucket the backend actually resolved
         renderAll(payload);
+        document.getElementById("offline-message").classList.add("hidden");
     } catch (err) {
         console.error("Échec du chargement de l'historique :", err);
+        document.getElementById("offline-message").classList.remove("hidden");
     }
 }
 
@@ -521,15 +524,6 @@ nextBtn.addEventListener('click', () => {
     loadHistory();
 });
 
-// Poll while (and only while) viewing "live" - re-anchoring to "now" each
-// tick so the rolling window slides forward: the oldest minute drops off the
-// left edge and a fresh one appears on the right, giving the chart the look
-// of scrolling left over time. Hour/day/week/month never poll.
-setInterval(() => {
-    if (!state.live) return;
-    state.anchor = localNowString();
-    loadHistory();
-}, REFRESH_INTERVAL_MS);
 
 // Render from the server-embedded initial payload first, avoiding a
 // redundant fetch for the data the page was just rendered with.
@@ -545,3 +539,18 @@ if (initialDataEl) {
         renderAll(initial);
     }
 }
+
+async function liveUpdate() {
+    let start = Date.now();
+
+    if (state.live) {   //Only update when state is live
+        state.anchor = localNowString();
+        await loadHistory();
+    }
+
+    let end = Date.now();
+    let elapsed = end - start;
+    setTimeout(liveUpdate, Math.max(REFRESH_INTERVAL_MS - elapsed, 0));
+}
+
+liveUpdate();
