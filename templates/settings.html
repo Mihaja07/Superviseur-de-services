@@ -7,23 +7,25 @@
 {% endblock %}
 
 {% block content %}
-<header class="page-header">
-    <h1>Paramètres</h1>
-</header>
+<div class="container">
+    <header class="page-header">
+        <h1>Paramètres</h1>
+    </header>
 
-<form class="settings-form" id="settings-form">
-    <label for="email-input">Adresse email pour les alertes</label>
-    <p class="settings-hint">
-        Un email est envoyé à cette adresse chaque fois qu'un service surveillé passe en panne ou redevient actif.
-    </p>
-    <div class="settings-row">
-        <input type="email" id="email-input" name="email" placeholder="vous@exemple.com" maxlength="200"
-            value="{{ email or '' }}" required>
-        <button type="submit" class="btn btn-primary">Enregistrer</button>
-    </div>
-    <p class="form-error" id="settings-error"></p>
-    <p class="form-success" id="settings-success"></p>
-</form>
+    <form class="settings-form" id="settings-form">
+        <label for="email-input">Adresse email pour les alertes</label>
+        <p class="settings-hint">
+            Un email est envoyé à cette adresse chaque fois qu'un service surveillé passe en panne ou redevient actif.
+        </p>
+        <div class="settings-row">
+            <input type="email" id="email-input" name="email" placeholder="vous@exemple.com" maxlength="200"
+                value="{{ email or '' }}" required>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+        <p class="form-error" id="settings-error"></p>
+        <p class="form-success" id="settings-success"></p>
+    </form>
+</div>
 {% endblock %}
 
 {% block scripts %}

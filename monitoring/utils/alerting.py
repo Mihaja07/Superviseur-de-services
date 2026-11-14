@@ -13,7 +13,7 @@ def _build_message(status, service_name, host, port, protocol):
     """Construit le sujet et le corps (en français) du message d'alerte."""
     if status:
         subject = f"[Moniteur de services] {service_name} est de nouveau actif"
-        state_text = "est de nouveau EN LIGNE"
+        state_text = "est de nouveau ACTIF"
     else:
         subject = f"[Moniteur de services] {service_name} est en panne"
         state_text = "est passé HORS LIGNE"

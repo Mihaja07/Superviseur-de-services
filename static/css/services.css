@@ -7,16 +7,26 @@
 
 /* ---------- add-service form row ---------- */
 
-#add-form {
-  margin-bottom: 40px;
+.add-service {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 10px;
 }
 
-.add-row {
-  gap: 12px;
+.form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
-.svc-row input,
-.svc-row select {
+.protocol-form,
+.port-form {
+  width: 100px;
+}
+
+input,
+select {
   width: 100%;
   background: var(--panel);
   border: 1px solid var(--border);
@@ -27,39 +37,24 @@
   padding: 7px 10px;
 }
 
-.svc-row input::placeholder {
-  color: #9aa4b2;
-}
-
-.svc-row input:focus,
-.svc-row select:focus {
-  outline: none;
-  border-color: var(--up);
-}
-
-.svc-row input[name="port"] {
-  font-family: var(--mono);
-}
-
-.form-error {
-  margin: 10px 4px 0;
-  font-size: 13px;
-  color: var(--down);
-  min-height: 1em;
+.svc-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 25px;
+  row-gap: 10px;
 }
 
 /* ---------- existing service rows ---------- */
 
-.field {
+.field,
+.field.protocol {
   font-size: 14px;
-  overflow-wrap: anywhere;
 }
 
-.field.protocol {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--muted);
-  text-transform: lowercase;
+.hidden {
+  display: none;
 }
 
 .svc-row .dot.up {
@@ -72,6 +67,7 @@
 }
 
 .actions {
+  margin: 0;
   display: flex;
   gap: 6px;
   justify-self: end;
@@ -129,7 +125,7 @@
 
 /* ---------- responsive ---------- */
 
-@media (max-width: 760px) {
+/* @media (max-width: 760px) {
   .svc-row {
     grid-template-columns: 16px 1fr 1fr;
     grid-template-areas:
@@ -170,4 +166,4 @@
   .row.head {
     display: none;
   }
-}
+} */

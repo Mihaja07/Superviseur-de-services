@@ -27,9 +27,9 @@ function buildRow(service) {
   row.innerHTML = `
     <span class="dot ${service.enabled ? 'up' : 'paused'}" title="${service.enabled ? 'surveillance activée' : 'surveillance en pause'}"></span>
     <span class="field" data-field="name">${escapeHtml(service.name)}</span>
-    <span class="field protocol" data-field="protocol">${escapeHtml(service.protocol)}</span>
-    <span class="field" data-field="host">${escapeHtml(service.host)}</span>
-    <span class="field" data-field="port">${service.port}</span>
+    <span class="field-protocol" data-field="protocol">${escapeHtml(service.protocol.toUpperCase())}</span>
+    <span class="field" data-field="host">Hôte: ${escapeHtml(service.host)}</span>
+    <span class="field" data-field="port">Port: ${service.port}</span>
     <span class="actions">
       <button type="button" class="btn btn-ghost btn-sm btn-toggle">${service.enabled ? 'Pause' : 'Reprendre'}</button>
       <button type="button" class="btn btn-ghost btn-sm btn-edit">Modifier</button>
@@ -106,14 +106,17 @@ board.addEventListener('click', async (e) => {
 });
 
 function enterEditMode(row) {
-  const name = row.querySelector('[data-field="name"]').textContent;
-  const host = row.querySelector('[data-field="host"]').textContent;
-  const port = row.querySelector('[data-field="port"]').textContent;
-  const protocol = row.dataset.protocol;
+  let name = row.querySelector('[data-field="name"]').textContent;
+  let host = row.querySelector('[data-field="host"]').textContent;
+  let port = row.querySelector('[data-field="port"]').textContent;
+  let protocol = row.dataset.protocol;
 
   row.dataset.originalName = name;
   row.dataset.originalHost = host;
   row.dataset.originalPort = port;
+
+  port = port.slice(6, port.length);
+  host = host.slice(6, host.length);
 
   row.querySelector('[data-field="name"]').outerHTML =
     `<input type="text" name="name" data-field="name" value="${escapeHtml(name)}" maxlength="80" required>`;
@@ -122,7 +125,7 @@ function enterEditMode(row) {
   row.querySelector('[data-field="port"]').outerHTML =
     `<input type="number" name="port" data-field="port" value="${port}" min="1" max="65535" required>`;
   // protocol can't be changed after a service is created
-  row.querySelector('[data-field="protocol"]').textContent = protocol;
+  row.querySelector('[data-field="protocol"]').classList.add("hidden");
 
   row.querySelector('.actions').innerHTML = `
     <button type="button" class="btn btn-primary btn-sm btn-save">Enregistrer</button>
@@ -132,13 +135,14 @@ function enterEditMode(row) {
 
 function exitEditMode(row, values) {
   const name = values ? values.name : row.dataset.originalName;
-  const host = values ? values.host : row.dataset.originalHost;
-  const port = values ? values.port : row.dataset.originalPort;
+  const host = values ? "Hôte: " + values.host : row.dataset.originalHost;
+  const port = values ? "Port: " + values.port : row.dataset.originalPort;
   const enabled = row.dataset.enabled === 'true';
 
   row.querySelector('[data-field="name"]').outerHTML = `<span class="field" data-field="name">${escapeHtml(name)}</span>`;
   row.querySelector('[data-field="host"]').outerHTML = `<span class="field" data-field="host">${escapeHtml(host)}</span>`;
   row.querySelector('[data-field="port"]').outerHTML = `<span class="field" data-field="port">${port}</span>`;
+  row.querySelector('[data-field="protocol"]').classList.remove("hidden");
 
   row.querySelector('.actions').innerHTML = `
     <button type="button" class="btn btn-ghost btn-sm btn-toggle">${enabled ? 'Pause' : 'Reprendre'}</button>

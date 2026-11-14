@@ -1,3 +1,22 @@
+#offline-message {
+    color: #ff4949;
+}
+
+#offline-message.hidden {
+    display: none;
+}
+
+.page-header {
+    z-index: 10;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    position: sticky;
+    top: 0;
+    background: #f4f6f9;
+    box-shadow: 0 0 10px rgb(184, 184, 184);
+}
+
 .controls {
     display: flex;
     gap: 8px;
@@ -28,7 +47,7 @@
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 14px 18px;
-    margin-bottom: 20px;
+    margin: 20px 0;
 }
 
 .service-info .info-item {
@@ -57,7 +76,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 10px;
+    flex-wrap: wrap;
     margin-bottom: 20px;
 }
 
@@ -92,11 +112,21 @@
 
 /* ---------- chart panels ---------- */
 
-.chart-panel {
+.graph {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+.chart-panel,
+.status-chart-panel {
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 18px 18px 8px;
+}
+
+.status-chart-panel {
     margin-bottom: 20px;
 }
 
@@ -126,35 +156,11 @@
 /* Chart.js needs an explicit-height ancestor when maintainAspectRatio is
    false - the canvas itself is sized by Chart.js to fill this wrapper. */
 .chart-canvas-wrap {
-    position: relative;
-    width: 100%;
-    height: 220px;
+    height: 320px;
 }
 
 /* The uptime/status chart is a flat colored strip, not a full plot - it
    doesn't need as much vertical room as the line charts. */
 .chart-canvas-wrap.status-strip {
     height: 70px;
-}
-
-.chart-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 20px;
-}
-
-.chart-grid .chart-panel {
-    margin-bottom: 0;
-}
-
-@media (max-width: 700px) {
-    .chart-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .page-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
 }

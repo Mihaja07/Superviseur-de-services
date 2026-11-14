@@ -75,6 +75,7 @@ function updateSummary(rows, data) {
 }
 
 async function refresh() {
+  let start = Date.now();
   try {
     const res = await fetch('/api/services/status');
     if (!res.ok) throw new Error('bad response');
@@ -93,7 +94,10 @@ async function refresh() {
     document.getElementById('last-refresh').textContent = "échec de l'actualisation";
     console.error('Échec de l\'actualisation du statut des services :', err);
   }
+  let end = Date.now();
+  let elapsed = end - start;
+  console.log("time elapsed: ", elapsed, "\nSleep time: ", Math.max(REFRESH_INTERVAL_MS - elapsed, 0));
+  setTimeout(refresh, Math.max(REFRESH_INTERVAL_MS - elapsed, 0));
 }
 
 refresh();
-setInterval(refresh, REFRESH_INTERVAL_MS);
