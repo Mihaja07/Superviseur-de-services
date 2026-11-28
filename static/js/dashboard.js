@@ -1,5 +1,5 @@
 // Refresh interval, in milliseconds. Change this one value to test different polling rates.
-const REFRESH_INTERVAL_MS = 8000;
+const REFRESH_INTERVAL_MS = 10000;
 const LOCALE = 'fr-FR';
 
 function applyStatus(row, serviceId, entry) {

@@ -14,7 +14,7 @@ class HTTP_Service(BaseService):
         try:
             try:
                 start = time.perf_counter()
-                response = requests.get(f"http://{self.host}:{self.port}/", timeout=(TIMEOUT, 5))  
+                response = requests.get(f"http://{self.host}:{self.port}/", timeout=(HTTP_TIMEOUT, READ_TIMEOUT))
                 end = time.perf_counter()
                 response_time = round((end - start) * 1000, 2)
             except requests.ReadTimeout:

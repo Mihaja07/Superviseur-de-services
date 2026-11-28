@@ -1,8 +1,10 @@
 import psutil
 import time
 
-TIMEOUT = 2     #Connection timeout
-MONITORING_INTERVAL = 8
+HTTP_TIMEOUT = 5     #Connection timeout
+READ_TIMEOUT = 4.05
+TIMEOUT = 9
+MONITORING_INTERVAL = 10
 
 class ProcessDoesNotExistError(Exception):
     pass

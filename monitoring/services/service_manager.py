@@ -92,7 +92,6 @@ class ServiceManager:
             elif info[SERVICE_PROTOCOL] == 'tcp' and (info[SERVICE_ENABLED] or force_start):
                 self.services[service_id] = TCP_Service(service_id)
                 count += 1
-        print("Started", count, "/", len(services), "services monitor")
     
     def stop_all(self):
         for service in self.services.values():

@@ -12,7 +12,7 @@ const COLORS = {
 
 const LOCALE = 'fr-FR';
 
-const REFRESH_INTERVAL_MS = 8000;
+const REFRESH_INTERVAL_MS = 10000;
 
 document.getElementById("offline-message").classList.add("hidden");   //Hide offline message
 

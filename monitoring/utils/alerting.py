@@ -1,11 +1,18 @@
 import smtplib
 from email.mime.text import MIMEText
 from database.db_manager import get_db_connection
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
 
 SMTP_HOST = "smtp.gmail.com"
 SMTP_PORT = 587
-SMTP_USER = "supervisionservice0@gmail.com"       # adresse email utilisée pour envoyer les alertes
-SMTP_PASSWORD = "yvyfezfzmxzhqfin"   # mot de passe d'application associé
+SMTP_USER = os.getenv("SMTP_USER", "")       # adresse email utilisée pour envoyer les alertes
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")   # mot de passe d'application associé
+
+if not SMTP_USER or not SMTP_PASSWORD:
+    print("Les alertes email sont desactivés, veuillez configurer l'addresse d'envoie dans .env")
 
 
 
@@ -36,6 +43,9 @@ def alertUser(status, service_name, host, port, protocol):
     email = database.get_settings_email()
     database.close()
     if not email:
+        print("Erreur lors de l'envoie de l'alerte, e-mail du destinataire non configuré")
+        return
+    if not SMTP_USER or not SMTP_PASSWORD:
         return
     
     subject, body = _build_message(status, service_name, host, port, protocol)
