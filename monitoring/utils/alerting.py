@@ -23,7 +23,7 @@ def _build_message(status, service_name, host, port, protocol):
         state_text = "est de nouveau ACTIF"
     else:
         subject = f"[Moniteur de services] {service_name} est en panne"
-        state_text = "est passé HORS LIGNE"
+        state_text = "est EN PANNE"
 
     body = (
         f"Bonjour,\n\n"

@@ -12,13 +12,10 @@ class HTTP_Service(BaseService):
     def protocol_check(self):
         """Verification pour le protocole HTTP"""
         try:
-            try:
-                start = time.perf_counter()
-                response = requests.get(f"http://{self.host}:{self.port}/", timeout=(HTTP_TIMEOUT, READ_TIMEOUT))
-                end = time.perf_counter()
-                response_time = round((end - start) * 1000, 2)
-            except requests.ReadTimeout:
-                response_time = 5
+            start = time.perf_counter()
+            response = requests.get(f"http://{self.host}:{self.port}/", timeout=(HTTP_TIMEOUT, READ_TIMEOUT))
+            end = time.perf_counter()
+            response_time = round((end - start) * 1000, 2)
             usage = get_ressource_usage(self.process)
             return {
                 'up' : True,
