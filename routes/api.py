@@ -23,6 +23,7 @@ def _parse_anchor(raw):
 
 @api.route('/api/services', methods=['POST'])
 def api_add_service():
+    """Ajouter un service"""
     payload = request.get_json(silent=True) or {}
     name = (payload.get('name') or '').strip()
     protocol = (payload.get('protocol') or '').strip().lower()
@@ -55,6 +56,7 @@ def api_add_service():
 
 @api.route('/api/services/<int:service_id>', methods=['PUT'])
 def api_update_service(service_id):
+    """Modification d'un service"""
     db = get_db_connection()
     try:
         db.get_service_by_id(service_id)
@@ -86,6 +88,7 @@ def api_update_service(service_id):
 
 @api.route('/api/settings', methods=['PUT'])
 def api_update_settings():
+    """Changement de l'email pour les alertes"""
     payload = request.get_json(silent=True) or {}
     email = (payload.get('email') or '').strip()
 
@@ -104,6 +107,7 @@ def api_update_settings():
 
 @api.route('/api/services/<int:service_id>', methods=['DELETE'])
 def api_delete_service(service_id):
+    """Suppression d'un service"""
     db = get_db_connection()
     try:
         db.get_service_by_id(service_id)
@@ -117,6 +121,7 @@ def api_delete_service(service_id):
 
 @api.route('/api/services/<int:service_id>/start', methods=['POST'])
 def api_start_service(service_id):
+    """Reprendre et demarrer la supervision d'un service"""
     db = get_db_connection()
     try:
         db.get_service_by_id(service_id)
@@ -130,6 +135,7 @@ def api_start_service(service_id):
 
 @api.route('/api/services/<int:service_id>/stop', methods=['POST'])
 def api_stop_service(service_id):
+    """Mettre en pause et arrêter la supervision d'un service"""
     db = get_db_connection()
     try:
         db.get_service_by_id(service_id)
@@ -143,6 +149,7 @@ def api_stop_service(service_id):
 
 @api.route('/api/services/status')
 def services_status():
+    """API pour la page dashboard"""
     db = get_db_connection()
     data = db.get_latest_history()
     db.close()
@@ -150,6 +157,7 @@ def services_status():
 
 @api.route('/api/services/<int:service_id>/history')
 def api_service_history(service_id):
+    """Historique d'un service sur une periode"""
     granularity = request.args.get('granularity', 'live')
     if granularity not in GRANULARITIES:
         return jsonify({'error': f'la granularité doit être l\'une de : {", ".join(GRANULARITIES)}'}), 400

@@ -25,7 +25,7 @@ def index():
     return redirect(url_for('view.dashboard'))
 
 if __name__ == '__main__':
-    # print("Ecoute sur:")
-    # print("http://"+str(os.getenv("HOST", "127.0.0.1"))+":"+str(os.getenv("PORT", 5000)))
-    # serve(app, host=os.getenv("HOST", "127.0.0.1"), port=os.getenv("PORT", 5000), threads=8)
-    app.run("0.0.0.0", 5000)
+    print("Ecoute sur:")
+    print("http://"+str(os.getenv("HOST", "127.0.0.1"))+":"+str(os.getenv("PORT", 5000)))
+    serve(app, host=os.getenv("HOST", "127.0.0.1"), port=os.getenv("PORT", 5000), threads=8)
+    # app.run("0.0.0.0", 5000)

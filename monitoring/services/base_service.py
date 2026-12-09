@@ -20,7 +20,7 @@ class BaseService(ABC):
         self.host = info[SERVICE_HOST]
         self.port = info[SERVICE_PORT]
         self.stop_event = Event()
-        self.process = get_process_by_port(self.port)
+        self.process = None
         self.service_id = service_id
         self.thread = None
         self.last_status = None
@@ -39,7 +39,7 @@ class BaseService(ABC):
             data = self.protocol_check()
             database.add_history(self.service_id, data)
 
-            #Vérifie si il y a un changement de status
+            #Vérifie si il y a un changement de statut
             is_up = bool(data.get('up'))
             if self.last_status is not None and is_up != self.last_status:
                 alertUser(is_up, self.name, self.host, self.port, self.protocol)
@@ -58,6 +58,7 @@ class BaseService(ABC):
         self.thread.start()
     
     def stop(self):
+        """Arrête la supervision du service"""
         self.stop_event.set()
         db = get_db_connection()
         try:
@@ -66,6 +67,7 @@ class BaseService(ABC):
             db.close()
 
     def delete(self):
+        """Arrêter et supprimer de la BD la supervision de ce service"""
         self.stop_event.set()
         if self.thread is not None and self.thread.is_alive():
             self.thread.join(timeout=TIMEOUT + 2)
@@ -76,6 +78,7 @@ class BaseService(ABC):
             db.close()
 
     def update(self, name, host, port):
+        """Mettre à jour les informations du service"""
         db = get_db_connection()
         try:
             success = db.update_service(self.service_id, name, host, port)
