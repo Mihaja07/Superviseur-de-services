@@ -12,7 +12,7 @@ SMTP_USER = os.getenv("SMTP_USER", "")       # adresse email utilisée pour envo
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")   # mot de passe d'application associé
 
 if not SMTP_USER or not SMTP_PASSWORD:
-    print("Les alertes email sont desactivés, veuillez configurer l'addresse d'envoie dans .env")
+    print(f"Les alertes email sont desactivés, veuillez configurer l'addresse d'envoie dans \"{os.getcwd()}\\.env\"")
 
 
 
