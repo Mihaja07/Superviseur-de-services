@@ -1,0 +1,5 @@
+Flask
+waitress
+python-dotenv
+requests
+psutil
