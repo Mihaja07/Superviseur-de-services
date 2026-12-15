@@ -1,3 +1,14 @@
+.page-header {
+    z-index: 10;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    position: sticky;
+    top: 0;
+    background: #f4f6f9;
+    box-shadow: 0 0 10px rgb(184, 184, 184);
+}
+
 .settings-form {
     max-width: 480px;
 }

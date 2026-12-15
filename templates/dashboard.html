@@ -3,11 +3,12 @@
 {% block title %}Tableau de bord · Service Monitor{% endblock %}
 
 {% block content %}
+<header class="page-header">
+  <h1>Tableau de bord</h1>
+  <div class="clock"><span id="last-refresh">—</span></div>
+</header>
+
 <div class="container">
-  <header class="page-header">
-    <h1>Tableau de bord</h1>
-    <div class="clock"><span class="pulse"></span><span id="last-refresh">—</span></div>
-  </header>
 
   <div class="stats-row" id="summary-row"></div>
 

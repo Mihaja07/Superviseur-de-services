@@ -20,6 +20,7 @@
 .controls {
     display: flex;
     gap: 8px;
+    margin-left: auto;
 }
 
 .controls select {
@@ -89,22 +90,6 @@
     text-align: center;
 }
 
-.live-dot {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--muted);
-    margin-right: 7px;
-    vertical-align: middle;
-}
-
-.live-dot.on {
-    background: var(--up);
-    box-shadow: 0 0 6px rgba(var(--up-rgb), 0.6);
-    animation: breathe 2.4s ease-in-out infinite;
-}
-
 .range-nav .btn:disabled {
     opacity: 0.35;
     cursor: not-allowed;
@@ -114,7 +99,7 @@
 
 .graph {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 20px;
 }
 
@@ -163,4 +148,23 @@
    doesn't need as much vertical room as the line charts. */
 .chart-canvas-wrap.status-strip {
     height: 70px;
+}
+
+#prev-btn,
+#next-btn {
+    background: var(--up);
+    border-radius: 8px;
+    padding: 5px;
+    border: 0;
+    width: 80px;
+}
+
+.row.head {
+    text-align: center;
+}
+
+@media (max-width: 540px) {
+    .range-label {
+        display: none;
+    }
 }
