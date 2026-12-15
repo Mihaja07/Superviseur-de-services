@@ -119,8 +119,8 @@ def api_delete_service(service_id):
     service_manager.delete_service(service_id)
     return jsonify({'deleted': service_id})
 
-@api.route('/api/services/<int:service_id>/start', methods=['POST'])
-def api_start_service(service_id):
+@api.route('/api/services/<int:service_id>/resume', methods=['POST'])
+def api_resume_service(service_id):
     """Reprendre et demarrer la supervision d'un service"""
     db = get_db_connection()
     try:
@@ -133,8 +133,8 @@ def api_start_service(service_id):
     service_manager.start_service(service_id)
     return jsonify({'id': service_id, 'enabled': True})
 
-@api.route('/api/services/<int:service_id>/stop', methods=['POST'])
-def api_stop_service(service_id):
+@api.route('/api/services/<int:service_id>/pause', methods=['POST'])
+def api_pause_service(service_id):
     """Mettre en pause et arrêter la supervision d'un service"""
     db = get_db_connection()
     try:
@@ -149,7 +149,7 @@ def api_stop_service(service_id):
 
 @api.route('/api/services/status')
 def services_status():
-    """API pour la page dashboard"""
+    """API pour la page Tableau de bord"""
     db = get_db_connection()
     data = db.get_latest_history()
     db.close()

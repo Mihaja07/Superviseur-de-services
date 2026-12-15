@@ -185,7 +185,7 @@ async function saveRow(row) {
 async function toggleRow(row, btn) {
   const id = row.dataset.id;
   const currentlyEnabled = row.dataset.enabled === 'true';
-  const endpoint = currentlyEnabled ? 'stop' : 'start';
+  const endpoint = currentlyEnabled ? 'pause' : 'resume';
 
   btn.disabled = true;
   try {
